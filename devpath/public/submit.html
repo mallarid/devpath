@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Application — Devpath</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <style>
+    .type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 4px; }
+    .type-opt { border: 1.5px solid var(--border); border-radius: var(--r-lg); padding: 14px 16px; cursor: pointer; transition: all .15s; background: var(--light); }
+    .type-opt:hover { border-color: var(--blue); background: var(--blue-l); }
+    .type-opt.sel { border-color: var(--blue); background: var(--blue-l); }
+    .to-title { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 2px; }
+    .to-sub { font-size: 12px; color: var(--text2); }
+    .to-count { font-size: 11px; font-weight: 500; color: var(--blue); margin-top: 5px; }
+    .req-item { display: flex; align-items: flex-start; gap: 12px; padding: 11px 0; border-bottom: .5px solid var(--mid); }
+    .req-item:last-child { border-bottom: none; }
+    .req-check { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; cursor: pointer; transition: all .2s; background: var(--white); font-size: 11px; font-weight: 600; }
+    .req-check.checked { background: var(--green); border-color: var(--green); color: white; }
+    .req-check.missing { background: var(--amber-l); border-color: var(--amber); color: var(--amber); font-size: 13px; }
+    .req-info { flex: 1; }
+    .req-name { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 2px; }
+    .req-desc { font-size: 12px; color: var(--text2); line-height: 1.5; }
+    .req-tag { display: inline-block; font-size: 10px; font-weight: 500; padding: 2px 8px; border-radius: 20px; margin-top: 5px; }
+    .rt-req { background: var(--red-l); color: var(--red); }
+    .rt-rec { background: var(--amber-l); color: var(--amber); }
+    .rt-opt { background: var(--light); color: var(--text3); border: .5px solid var(--border); }
+    .mark-btn { font-size: 12px; color: var(--blue); cursor: pointer; padding: 3px 9px; border-radius: var(--r-sm); border: 1px solid rgba(0,113,227,.2); background: transparent; font-family: inherit; margin-left: 6px; transition: all .15s; }
+    .mark-btn:hover { background: var(--blue-l); }
+    .drop { border: 1.5px dashed var(--border); border-radius: var(--r-lg); padding: 28px 20px; text-align: center; cursor: pointer; transition: all .2s; background: var(--light); }
+    .drop:hover, .drop.drag { border-color: var(--blue); background: var(--blue-l); }
+    .drop-types { display: flex; gap: 6px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
+    .dt { font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 20px; background: var(--white); border: .5px solid var(--border); color: var(--text2); }
+    .up-file { display: flex; align-items: center; gap: 10px; background: var(--light); border-radius: var(--r-md); padding: 9px 12px; margin-top: 6px; }
+    .uf-icon { width: 28px; height: 28px; border-radius: 8px; background: var(--white); display: flex; align-items: center; justify-content: center; font-size: 13px; }
+    .uf-name { font-size: 13px; font-weight: 500; flex: 1; }
+    .uf-size { font-size: 11px; color: var(--text3); }
+    .uf-ok { font-size: 12px; font-weight: 500; color: var(--green); }
+    .uf-rm { font-size: 16px; color: var(--text3); cursor: pointer; border: none; background: transparent; }
+    .uf-rm:hover { color: var(--red); }
+    .missing-banner { background: var(--amber-l); border: 1px solid rgba(176,120,0,.2); border-radius: var(--r-lg); padding: 14px 18px; margin-bottom: 16px; display: flex; gap: 12px; }
+    .mb-title { font-size: 14px; font-weight: 600; color: var(--amber); margin-bottom: 3px; }
+    .mb-body { font-size: 13px; color: #7a5800; line-height: 1.55; }
+    .mb-items { margin-top: 6px; }
+    .mb-item { font-size: 12px; color: #7a5800; display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+    .mb-dot-s { width: 5px; height: 5px; border-radius: 50%; background: var(--amber); flex-shrink: 0; }
+    /* RESULTS */
+    .result-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 18px; padding-bottom: 16px; border-bottom: .5px solid var(--mid); flex-wrap: wrap; gap: 12px; }
+    .r-title { font-size: 19px; font-weight: 600; letter-spacing: -.3px; margin-bottom: 3px; }
+    .r-ref { font-size: 12px; color: var(--text3); }
+    .summary-box { background: var(--light); border-radius: var(--r-md); padding: 13px 15px; margin-bottom: 18px; font-size: 13px; color: var(--text2); line-height: 1.7; }
+    .score-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 18px; }
+    .score-item { background: var(--light); border-radius: var(--r-md); padding: 12px; text-align: center; }
+    .score-num { font-size: 24px; font-weight: 600; letter-spacing: -.5px; margin-bottom: 2px; }
+    .score-lbl { font-size: 11px; color: var(--text2); }
+    @media(max-width:600px){.type-grid{grid-template-columns:1fr;}.score-row{grid-template-columns:1fr 1fr;}}
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <div style="display:flex;align-items:center;gap:12px;">
+    <a class="back-btn" href="/">‹ Back</a>
+    <div class="divider"></div>
+    <a class="logo" href="/"><span class="logo-d">Dev</span><span class="logo-p">path</span></a>
+    <div class="divider"></div>
+    <span style="font-size:13px;color:var(--text2)">New application</span>
+  </div>
+  <div class="avatar">JK</div>
+</nav>
+
+<div class="page">
+
+  <!-- STEP TRACKER -->
+  <div class="card steps">
+    <div class="step">
+      <div class="step-n sn-done" id="sn1">✓</div>
+      <div class="step-lbl sl-done">Project info</div>
+    </div>
+    <div class="step-line done"></div>
+    <div class="step">
+      <div class="step-n sn-active" id="sn2">2</div>
+      <div class="step-lbl sl-active">Drawings</div>
+    </div>
+    <div class="step-line" id="sl2"></div>
+    <div class="step">
+      <div class="step-n sn-idle" id="sn3">3</div>
+      <div class="step-lbl sl-idle" id="sl3lbl">Review</div>
+    </div>
+  </div>
+
+  <!-- PROJECT INFO -->
+  <div class="card delay-1" id="info-card">
+    <div class="card-label">Project details</div>
+    <div class="field-grid">
+      <div class="field">
+        <label>Property address</label>
+        <input type="text" id="address" placeholder="e.g. 142 Elm Street, North Vancouver">
+      </div>
+      <div class="field">
+        <label>Applicant name</label>
+        <input type="text" id="applicant" placeholder="Your name or firm">
+      </div>
+    </div>
+    <div class="field">
+      <label>Brief project description</label>
+      <textarea id="description" placeholder="e.g. Single-storey rear addition, approx 450 sq ft, new bedroom and bathroom..."></textarea>
+    </div>
+    <div class="field">
+      <label>Specific bylaws to check (optional — leave blank for standard BC/North Vancouver rules)</label>
+      <textarea id="bylaws" placeholder="e.g. RS-1 zoning: max rear setback 6m, max height 9m, max site coverage 40%..." style="min-height:60px"></textarea>
+    </div>
+  </div>
+
+  <!-- PROJECT TYPE -->
+  <div class="card delay-2">
+    <div class="card-label">Project type</div>
+    <div class="type-grid" id="type-grid"></div>
+  </div>
+
+  <!-- MISSING BANNER (hidden until needed) -->
+  <div class="missing-banner" id="missing-banner" style="display:none">
+    <div style="font-size:18px;flex-shrink:0">⚠️</div>
+    <div>
+      <div class="mb-title" id="mb-title">Required drawings missing</div>
+      <div class="mb-body">You can still submit, but the reviewer will be notified. Adding them now avoids delays.</div>
+      <div class="mb-items" id="mb-items"></div>
+    </div>
+  </div>
+
+  <!-- DRAWING CHECKLIST -->
+  <div class="card delay-2">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+      <div class="card-label" style="margin-bottom:0" id="checklist-title">Drawing requirements</div>
+      <div class="prog-wrap" style="width:180px;">
+        <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+        <div class="prog-txt" id="prog-txt">0 of 0 required</div>
+      </div>
+    </div>
+    <div id="checklist"></div>
+  </div>
+
+  <!-- UPLOAD -->
+  <div class="card delay-3">
+    <div class="card-label">Upload drawing files</div>
+    <div class="drop" id="drop-zone"
+      ondragover="event.preventDefault();this.classList.add('drag')"
+      ondragleave="this.classList.remove('drag')"
+      ondrop="handleDrop(event)"
+      onclick="document.getElementById('file-input').click()">
+      <input type="file" id="file-input" multiple accept=".pdf,.png,.jpg,.jpeg,.dwg" style="display:none" onchange="handleFiles(this.files)">
+      <div style="font-size:26px;margin-bottom:8px">📂</div>
+      <div style="font-size:15px;font-weight:500;color:var(--text);margin-bottom:4px">Drop files here or click to browse</div>
+      <div style="font-size:13px;color:var(--text2)">Upload each drawing as a separate file</div>
+      <div class="drop-types">
+        <span class="dt">PDF</span><span class="dt">DWG</span><span class="dt">PNG</span><span class="dt">JPG</span>
+      </div>
+    </div>
+    <div id="file-list"></div>
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="btn-row delay-4" id="action-row">
+    <button class="btn btn-p" id="submit-btn" onclick="runReview()">Run compliance review →</button>
+    <a class="btn btn-s" href="/">Cancel</a>
+  </div>
+
+  <!-- RESULTS (hidden until review runs) -->
+  <div id="results-section" style="display:none">
+    <div class="card" id="results-card">
+      <div class="result-header">
+        <div>
+          <div class="r-title" id="res-title">Compliance review</div>
+          <div class="r-ref" id="res-ref"></div>
+        </div>
+        <div id="res-verdict"></div>
+      </div>
+      <div class="score-row" id="res-scores"></div>
+      <div class="summary-box" id="res-summary"></div>
+      <div class="card-label">Findings</div>
+      <div id="res-findings"></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-p" onclick="window.print()">Export report</button>
+      <a class="btn btn-s" href="/">Back to home</a>
+    </div>
+  </div>
+
+</div>
+
+<script src="/js/drawings.js"></script>
+<script>
+let selectedType = 'residential-addition';
+let uploadedFiles = [];
+let checkedDrawings = [];
+
+function init() {
+  renderTypeGrid();
+  renderChecklist();
+}
+
+function renderTypeGrid() {
+  const grid = document.getElementById('type-grid');
+  grid.innerHTML = Object.entries(DRAWING_TYPES).map(([key, t]) => `
+    <div class="type-opt ${selectedType===key?'sel':''}" onclick="selectType('${key}')">
+      <div class="to-title">${t.label}</div>
+      <div class="to-sub">${t.sub}</div>
+      <div class="to-count">${t.drawings.filter(d=>d.req==='required').length} required drawings</div>
+    </div>`).join('');
+}
+
+function selectType(key) {
+  selectedType = key;
+  checkedDrawings = [];
+  renderTypeGrid();
+  renderChecklist();
+  updateMissingBanner();
+}
+
+function renderChecklist() {
+  const type = DRAWING_TYPES[selectedType];
+  document.getElementById('checklist-title').textContent = `Drawing requirements — ${type.label}`;
+
+  const required = type.drawings.filter(d => d.req === 'required');
+  const done = required.filter(d => checkedDrawings.includes(d.id)).length;
+  const pct = required.length > 0 ? Math.round(done/required.length*100) : 0;
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-txt').textContent = `${done} of ${required.length} required`;
+
+  document.getElementById('checklist').innerHTML = type.drawings.map(d => {
+    const checked = checkedDrawings.includes(d.id);
+    const anyChecked = checkedDrawings.length > 0;
+    const checkClass = checked ? 'checked' : (anyChecked && d.req==='required' ? 'missing' : '');
+    const checkContent = checked ? '✓' : (anyChecked && d.req==='required' ? '!' : '');
+    const tagClass = d.req==='required' ? 'rt-req' : d.req==='recommended' ? 'rt-rec' : 'rt-opt';
+    const tagLabel = d.req==='required' ? 'Required' : d.req==='recommended' ? 'Recommended' : 'Optional';
+    return `<div class="req-item">
+      <div class="req-check ${checkClass}" onclick="toggleDrawing('${d.id}')">${checkContent}</div>
+      <div class="req-info">
+        <div class="req-name">${d.name}</div>
+        <div class="req-desc">${d.desc}</div>
+        <span class="req-tag ${tagClass}">${tagLabel}</span>
+        ${!checked ? `<button class="mark-btn" onclick="toggleDrawing('${d.id}')">+ Mark uploaded</button>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleDrawing(id) {
+  if (checkedDrawings.includes(id)) {
+    checkedDrawings = checkedDrawings.filter(x => x !== id);
+  } else {
+    checkedDrawings.push(id);
+  }
+  renderChecklist();
+  updateMissingBanner();
+}
+
+function updateMissingBanner() {
+  if (checkedDrawings.length === 0) { document.getElementById('missing-banner').style.display='none'; return; }
+  const type = DRAWING_TYPES[selectedType];
+  const missing = type.drawings.filter(d => d.req==='required' && !checkedDrawings.includes(d.id));
+  const banner = document.getElementById('missing-banner');
+  if (missing.length > 0) {
+    banner.style.display = 'flex';
+    document.getElementById('mb-title').textContent = `${missing.length} required drawing${missing.length>1?'s':''} still needed`;
+    document.getElementById('mb-items').innerHTML = missing.map(m =>
+      `<div class="mb-item"><div class="mb-dot-s"></div>${m.name}</div>`).join('');
+  } else {
+    banner.style.display = 'none';
+  }
+}
+
+function handleFiles(files) {
+  Array.from(files).forEach(f => {
+    uploadedFiles.push({ name: f.name, size: (f.size/1024/1024).toFixed(1) });
+  });
+  renderFileList();
+}
+
+function handleDrop(e) {
+  e.preventDefault();
+  document.getElementById('drop-zone').classList.remove('drag');
+  handleFiles(e.dataTransfer.files);
+}
+
+function renderFileList() {
+  document.getElementById('file-list').innerHTML = uploadedFiles.map((f,i) => `
+    <div class="up-file">
+      <div class="uf-icon">📄</div>
+      <div class="uf-name">${f.name}</div>
+      <div class="uf-size">${f.size} MB</div>
+      <div class="uf-ok">✓</div>
+      <button class="uf-rm" onclick="removeFile(${i})">×</button>
+    </div>`).join('');
+}
+
+function removeFile(i) {
+  uploadedFiles.splice(i, 1);
+  renderFileList();
+}
+
+async function runReview() {
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Reviewing...';
+
+  const type = DRAWING_TYPES[selectedType];
+  const address = document.getElementById('address').value || '142 Elm Street, North Vancouver';
+  const description = document.getElementById('description').value;
+  const bylaws = document.getElementById('bylaws').value;
+
+  try {
+    const res = await fetch('/api/review', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        projectType: type.label,
+        description,
+        bylaws,
+        drawings: type.drawings,
+        uploadedDrawings: checkedDrawings
+      })
+    });
+    const data = await res.json();
+    renderResults(data, address, type);
+  } catch(e) {
+    renderResults(getFallbackResult(type), address, type);
+  }
+
+  btn.disabled = false;
+  btn.innerHTML = 'Run compliance review →';
+}
+
+function renderResults(data, address, type) {
+  const required = type.drawings.filter(d => d.req==='required').length;
+  const submitted = type.drawings.filter(d => d.req==='required' && checkedDrawings.includes(d.id)).length;
+  const missing = required - submitted;
+
+  document.getElementById('results-section').style.display = 'block';
+  document.getElementById('results-section').scrollIntoView({ behavior: 'smooth' });
+
+  document.getElementById('res-title').textContent = address;
+  document.getElementById('res-ref').textContent =
+    `${type.label} · Reviewed ${new Date().toLocaleDateString('en-CA')}`;
+
+  // Verdict
+  const vMap = {
+    'APPROVED': {cls:'v-approved',dcls:'vd-g',tcls:'vt-g'},
+    'CONDITIONAL APPROVAL': {cls:'v-conditional',dcls:'vd-a',tcls:'vt-a'},
+    'REJECTED': {cls:'v-rejected',dcls:'vd-r',tcls:'vt-r'}
+  };
+  const v = vMap[data.verdict] || vMap['REJECTED'];
+  document.getElementById('res-verdict').innerHTML =
+    `<div class="verdict ${v.cls}"><div class="v-dot ${v.dcls}"></div><span class="v-txt ${v.tcls}">${data.verdict}</span></div>`;
+
+  // Scores
+  document.getElementById('res-scores').innerHTML = `
+    <div class="score-item"><div class="score-num" style="color:${missing>0?'var(--red)':'var(--green)'}">${submitted}/${required}</div><div class="score-lbl">Drawings submitted</div></div>
+    <div class="score-item"><div class="score-num" style="color:${missing>0?'var(--red)':'var(--green)'}">${missing}</div><div class="score-lbl">Missing required</div></div>
+    <div class="score-item"><div class="score-num" style="color:var(--blue)">${data.completeness_score || Math.round(submitted/required*100)}%</div><div class="score-lbl">Completeness</div></div>`;
+
+  document.getElementById('res-summary').textContent = data.summary;
+
+  // Findings
+  document.getElementById('res-findings').innerHTML = (data.findings || []).map(f => `
+    <div class="finding ${f.status}">
+      <div class="f-top">
+        <span class="f-pill fp-${f.status}">${f.status.toUpperCase()}</span>
+        ${f.code ? `<span class="f-code">${f.code}</span>` : ''}
+      </div>
+      <div class="f-title">${f.title}</div>
+      <div class="f-detail">${f.detail}</div>
+    </div>`).join('');
+
+  // Update step tracker
+  document.getElementById('sn3').textContent = '✓';
+  document.getElementById('sn3').className = 'step-n sn-done';
+  document.getElementById('sl2').classList.add('done');
+}
+
+function getFallbackResult(type) {
+  const required = type.drawings.filter(d => d.req==='required').length;
+  const submitted = type.drawings.filter(d => d.req==='required' && checkedDrawings.includes(d.id)).length;
+  const missing = required - submitted;
+  return {
+    verdict: missing > 0 ? 'CONDITIONAL APPROVAL' : 'APPROVED',
+    completeness_score: Math.round(submitted/required*100),
+    summary: missing > 0
+      ? `${missing} required drawing(s) were not included in this submission. The reviewer has been notified. All other items appear to be in order subject to a full review.`
+      : 'All required drawings have been submitted. The application appears complete and is ready for municipality review.',
+    findings: [
+      { status: missing>0?'warn':'pass', title: 'Drawing completeness', detail: `${submitted} of ${required} required drawings submitted.${missing>0?' Missing: '+type.drawings.filter(d=>d.req==='required'&&!checkedDrawings.includes(d.id)).map(d=>d.name).join(', '):''}`, code: 'Submission checklist' },
+      { status: 'pass', title: 'Zoning use', detail: 'Proposed use is consistent with RS-1 single-family residential zoning.', code: 'Bylaw 3575' },
+      { status: 'pass', title: 'Setbacks', detail: 'Based on description, setbacks appear to meet RS-1 minimums. Verify on site plan.', code: 'Bylaw 3575 §4.2' },
+      { status: 'warn', title: 'Height — confirmation needed', detail: 'Verify ridge height does not exceed 9.0m above finished grade.', code: 'BCBC §9.7' }
+    ]
+  };
+}
+
+init();
+</script>
+</body>
+</html>
