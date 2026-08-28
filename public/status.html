@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Status — Devpath</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <style>
+    .hero-card { background: var(--white); border: .5px solid var(--border); border-radius: var(--r-xl); padding: 26px; margin-bottom: 14px; animation: rise .4s ease both; }
+    .h-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 18px; gap: 12px; flex-wrap: wrap; }
+    .h-addr { font-size: 22px; font-weight: 600; letter-spacing: -.4px; margin-bottom: 3px; }
+    .h-type { font-size: 14px; color: var(--text2); }
+    .meta { display: flex; gap: 22px; flex-wrap: wrap; }
+    .mi { display: flex; flex-direction: column; gap: 2px; }
+    .ml { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: .5px; font-weight: 500; }
+    .mv { font-size: 13px; font-weight: 500; color: var(--text); }
+    .tl-card { background: var(--white); border: .5px solid var(--border); border-radius: var(--r-xl); padding: 22px 24px; margin-bottom: 14px; animation: rise .4s ease .08s both; }
+    .tl-item { display: flex; gap: 14px; }
+    .tl-item:last-child .tl-ln { display: none; }
+    .tl-col { display: flex; flex-direction: column; align-items: center; width: 26px; flex-shrink: 0; }
+    .tl-c { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; }
+    .c-done { background: var(--green); color: white; }
+    .c-active { background: var(--blue); color: white; }
+    .c-pending { background: var(--mid); color: var(--text3); }
+    .tl-ln { width: 1.5px; flex: 1; min-height: 24px; margin: 2px 0; }
+    .ln-done { background: var(--green); }
+    .ln-pending { background: var(--mid); }
+    .tl-r { padding-bottom: 20px; flex: 1; }
+    .tl-title { font-size: 14px; font-weight: 500; color: var(--text); margin-top: 3px; margin-bottom: 2px; }
+    .tl-title.dim { color: var(--text3); }
+    .tl-date { font-size: 12px; color: var(--text3); }
+    .tl-note { font-size: 12px; color: var(--text2); background: var(--light); border-radius: var(--r-sm); padding: 7px 10px; margin-top: 5px; line-height: 1.55; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    .f-row { display: flex; align-items: center; gap: 9px; padding: 8px 0; border-bottom: .5px solid var(--mid); }
+    .f-row:last-child { border-bottom: none; }
+    .fd { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .d-row { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: .5px solid var(--mid); cursor: pointer; transition: opacity .15s; text-decoration: none; }
+    .d-row:last-child { border-bottom: none; }
+    .d-row:hover { opacity: .7; }
+    .d-icon { width: 30px; height: 30px; border-radius: 8px; background: var(--light); display: flex; align-items: center; justify-content: center; font-size: 13px; }
+    .d-name { font-size: 13px; font-weight: 500; color: var(--text); }
+    .d-meta { font-size: 11px; color: var(--text3); }
+    .d-arr { font-size: 13px; color: var(--text3); margin-left: auto; }
+    @media(max-width:600px){ .grid2{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+<nav class="nav">
+  <div style="display:flex;align-items:center;gap:12px;">
+    <a class="back-btn" href="/">‹ Back</a>
+    <div class="divider"></div>
+    <a class="logo" href="/"><span class="logo-d">Dev</span><span class="logo-p">path</span></a>
+    <div class="divider"></div>
+    <span style="font-size:13px;color:var(--text2)" id="nav-ref">DP-2024-0893</span>
+  </div>
+  <div class="avatar">JK</div>
+</nav>
+
+<div class="page">
+  <div class="hero-card">
+    <div class="h-top">
+      <div>
+        <div class="h-addr">310 Oak Boulevard</div>
+        <div class="h-type">New construction · Single-family residential</div>
+      </div>
+      <div class="verdict v-approved"><div class="v-dot vd-g"></div><span class="v-txt vt-g">Approved</span></div>
+    </div>
+    <div class="meta">
+      <div class="mi"><div class="ml">Permit no.</div><div class="mv">DP-2024-0893</div></div>
+      <div class="mi"><div class="ml">Submitted</div><div class="mv">Oct 14, 2024</div></div>
+      <div class="mi"><div class="ml">Approved</div><div class="mv">Nov 22, 2024</div></div>
+      <div class="mi"><div class="ml">Expires</div><div class="mv">Nov 22, 2026</div></div>
+      <div class="mi"><div class="ml">Reviewer</div><div class="mv">M. Tanaka, CNV</div></div>
+    </div>
+  </div>
+
+  <div class="tl-card">
+    <div class="card-label">Project timeline</div>
+    <div class="tl-item">
+      <div class="tl-col"><div class="tl-c c-done">✓</div><div class="tl-ln ln-done"></div></div>
+      <div class="tl-r"><div class="tl-title">Application submitted</div><div class="tl-date">Oct 14, 2024</div></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-col"><div class="tl-c c-done">✓</div><div class="tl-ln ln-done"></div></div>
+      <div class="tl-r"><div class="tl-title">AI drawing review passed</div><div class="tl-date">Oct 14, 2024 · Instant</div><div class="tl-note">All required drawings present. Two permit conditions flagged — survey and stormwater plan.</div></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-col"><div class="tl-c c-done">✓</div><div class="tl-ln ln-done"></div></div>
+      <div class="tl-r"><div class="tl-title">Municipality review — conditional approval</div><div class="tl-date">Nov 3, 2024</div></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-col"><div class="tl-c c-done">✓</div><div class="tl-ln ln-done"></div></div>
+      <div class="tl-r"><div class="tl-title">Conditions satisfied</div><div class="tl-date">Nov 19, 2024</div></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-col"><div class="tl-c c-done">✓</div><div class="tl-ln ln-done"></div></div>
+      <div class="tl-r"><div class="tl-title">Permit issued</div><div class="tl-date">Nov 22, 2024</div></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-col"><div class="tl-c c-active">●</div><div class="tl-ln ln-pending"></div></div>
+      <div class="tl-r"><div class="tl-title">Framing inspection — scheduled</div><div class="tl-date">May 28, 2025 · Inspector R. Mehta</div></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-col"><div class="tl-c c-pending">4</div><div class="tl-ln ln-pending"></div></div>
+      <div class="tl-r"><div class="tl-title dim">Final inspection</div><div class="tl-date">Pending</div></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-col"><div class="tl-c c-pending">5</div></div>
+      <div class="tl-r"><div class="tl-title dim">Occupancy permit issued</div><div class="tl-date">Pending</div></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card" style="margin-bottom:0">
+      <div class="card-label">Compliance findings</div>
+      <div class="f-row"><div class="fd" style="background:var(--green)"></div><div style="font-size:13px;flex:1">All drawings present</div><span class="badge badge-green">Pass</span></div>
+      <div class="f-row"><div class="fd" style="background:var(--green)"></div><div style="font-size:13px;flex:1">Site coverage — 36%</div><span class="badge badge-green">Pass</span></div>
+      <div class="f-row"><div class="fd" style="background:var(--green)"></div><div style="font-size:13px;flex:1">All setbacks met</div><span class="badge badge-green">Pass</span></div>
+      <div class="f-row"><div class="fd" style="background:var(--green)"></div><div style="font-size:13px;flex:1">Energy Step Code — Step 3</div><span class="badge badge-green">Pass</span></div>
+      <div class="f-row"><div class="fd" style="background:var(--amber)"></div><div style="font-size:13px;flex:1">Survey required</div><span class="badge badge-amber">Resolved</span></div>
+      <div class="f-row"><div class="fd" style="background:var(--amber)"></div><div style="font-size:13px;flex:1">Stormwater plan required</div><span class="badge badge-amber">Resolved</span></div>
+    </div>
+    <div class="card" style="margin-bottom:0">
+      <div class="card-label">Documents</div>
+      <a class="d-row" href="#"><div class="d-icon">📋</div><div><div class="d-name">Approved permit</div><div class="d-meta">PDF · Nov 22, 2024</div></div><div class="d-arr">›</div></a>
+      <a class="d-row" href="#"><div class="d-icon">📄</div><div><div class="d-name">Conditions letter</div><div class="d-meta">PDF · Nov 3, 2024</div></div><div class="d-arr">›</div></a>
+      <a class="d-row" href="#"><div class="d-icon">📐</div><div><div class="d-name">Drawing package</div><div class="d-meta">PDF · 8.4 MB</div></div><div class="d-arr">›</div></a>
+      <a class="d-row" href="#"><div class="d-icon">📋</div><div><div class="d-name">AI review report</div><div class="d-meta">Generated Oct 14, 2024</div></div><div class="d-arr">›</div></a>
+    </div>
+  </div>
+
+  <div class="btn-row" style="animation:rise .4s ease .24s both;opacity:0">
+    <a class="btn btn-p" href="/submit.html">New application</a>
+    <button class="btn btn-s" onclick="window.print()">Export summary</button>
+    <a class="btn btn-g" href="/">Back to home</a>
+  </div>
+</div>
+
+<script>
+  const ref = new URLSearchParams(window.location.search).get('ref') || 'DP-2024-0893';
+  document.getElementById('nav-ref').textContent = ref;
+</script>
+</body>
+</html>
