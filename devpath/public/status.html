@@ -41,11 +41,10 @@
     .d-name { font-size: 13px; font-weight: 500; color: var(--text); }
     .d-meta { font-size: 11px; color: var(--text3); }
     .d-arr { font-size: 13px; color: var(--text3); margin-left: auto; }
-    @media(max-width:600px){.grid2{grid-template-columns:1fr;}.meta{gap:14px;}}
+    @media(max-width:600px){ .grid2{grid-template-columns:1fr;} }
   </style>
 </head>
 <body>
-
 <nav class="nav">
   <div style="display:flex;align-items:center;gap:12px;">
     <a class="back-btn" href="/">‹ Back</a>
@@ -57,8 +56,7 @@
   <div class="avatar">JK</div>
 </nav>
 
-<div class="page" id="page">
-
+<div class="page">
   <div class="hero-card">
     <div class="h-top">
       <div>
@@ -84,11 +82,11 @@
     </div>
     <div class="tl-item">
       <div class="tl-col"><div class="tl-c c-done">✓</div><div class="tl-ln ln-done"></div></div>
-      <div class="tl-r"><div class="tl-title">AI pre-check passed</div><div class="tl-date">Oct 14, 2024 · Instant</div><div class="tl-note">6 of 6 required drawings submitted. All checks passed. Two permit conditions flagged.</div></div>
+      <div class="tl-r"><div class="tl-title">AI drawing review passed</div><div class="tl-date">Oct 14, 2024 · Instant</div><div class="tl-note">All required drawings present. Two permit conditions flagged — survey and stormwater plan.</div></div>
     </div>
     <div class="tl-item">
       <div class="tl-col"><div class="tl-c c-done">✓</div><div class="tl-ln ln-done"></div></div>
-      <div class="tl-r"><div class="tl-title">Municipality review — conditional approval</div><div class="tl-date">Nov 3, 2024</div><div class="tl-note">Two conditions: stamped survey and stormwater plan required before permit issuance.</div></div>
+      <div class="tl-r"><div class="tl-title">Municipality review — conditional approval</div><div class="tl-date">Nov 3, 2024</div></div>
     </div>
     <div class="tl-item">
       <div class="tl-col"><div class="tl-c c-done">✓</div><div class="tl-ln ln-done"></div></div>
@@ -100,7 +98,7 @@
     </div>
     <div class="tl-item">
       <div class="tl-col"><div class="tl-c c-active">●</div><div class="tl-ln ln-pending"></div></div>
-      <div class="tl-r"><div class="tl-title">Framing inspection — scheduled</div><div class="tl-date">May 28, 2025 · Inspector R. Mehta</div><div class="tl-note">Ensure all framing is visible and accessible.</div></div>
+      <div class="tl-r"><div class="tl-title">Framing inspection — scheduled</div><div class="tl-date">May 28, 2025 · Inspector R. Mehta</div></div>
     </div>
     <div class="tl-item">
       <div class="tl-col"><div class="tl-c c-pending">4</div><div class="tl-ln ln-pending"></div></div>
@@ -115,19 +113,19 @@
   <div class="grid2">
     <div class="card" style="margin-bottom:0">
       <div class="card-label">Compliance findings</div>
+      <div class="f-row"><div class="fd" style="background:var(--green)"></div><div style="font-size:13px;flex:1">All drawings present</div><span class="badge badge-green">Pass</span></div>
       <div class="f-row"><div class="fd" style="background:var(--green)"></div><div style="font-size:13px;flex:1">Site coverage — 36%</div><span class="badge badge-green">Pass</span></div>
       <div class="f-row"><div class="fd" style="background:var(--green)"></div><div style="font-size:13px;flex:1">All setbacks met</div><span class="badge badge-green">Pass</span></div>
       <div class="f-row"><div class="fd" style="background:var(--green)"></div><div style="font-size:13px;flex:1">Energy Step Code — Step 3</div><span class="badge badge-green">Pass</span></div>
-      <div class="f-row"><div class="fd" style="background:var(--green)"></div><div style="font-size:13px;flex:1">Structural drawings stamped</div><span class="badge badge-green">Pass</span></div>
-      <div class="f-row"><div class="fd" style="background:var(--amber)"></div><div style="font-size:13px;flex:1">Height survey — condition</div><span class="badge badge-amber">Resolved</span></div>
-      <div class="f-row"><div class="fd" style="background:var(--amber)"></div><div style="font-size:13px;flex:1">Stormwater plan — condition</div><span class="badge badge-amber">Resolved</span></div>
+      <div class="f-row"><div class="fd" style="background:var(--amber)"></div><div style="font-size:13px;flex:1">Survey required</div><span class="badge badge-amber">Resolved</span></div>
+      <div class="f-row"><div class="fd" style="background:var(--amber)"></div><div style="font-size:13px;flex:1">Stormwater plan required</div><span class="badge badge-amber">Resolved</span></div>
     </div>
     <div class="card" style="margin-bottom:0">
       <div class="card-label">Documents</div>
       <a class="d-row" href="#"><div class="d-icon">📋</div><div><div class="d-name">Approved permit</div><div class="d-meta">PDF · Nov 22, 2024</div></div><div class="d-arr">›</div></a>
       <a class="d-row" href="#"><div class="d-icon">📄</div><div><div class="d-name">Conditions letter</div><div class="d-meta">PDF · Nov 3, 2024</div></div><div class="d-arr">›</div></a>
-      <a class="d-row" href="#"><div class="d-icon">📐</div><div><div class="d-name">Site plan — Rev 2</div><div class="d-meta">PDF · 3.1 MB</div></div><div class="d-arr">›</div></a>
-      <a class="d-row" href="#"><div class="d-icon">📋</div><div><div class="d-name">Compliance report</div><div class="d-meta">PDF · AI generated</div></div><div class="d-arr">›</div></a>
+      <a class="d-row" href="#"><div class="d-icon">📐</div><div><div class="d-name">Drawing package</div><div class="d-meta">PDF · 8.4 MB</div></div><div class="d-arr">›</div></a>
+      <a class="d-row" href="#"><div class="d-icon">📋</div><div><div class="d-name">AI review report</div><div class="d-meta">Generated Oct 14, 2024</div></div><div class="d-arr">›</div></a>
     </div>
   </div>
 
@@ -136,7 +134,6 @@
     <button class="btn btn-s" onclick="window.print()">Export summary</button>
     <a class="btn btn-g" href="/">Back to home</a>
   </div>
-
 </div>
 
 <script>
